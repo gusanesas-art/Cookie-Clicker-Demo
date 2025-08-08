@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Cookie Clicker Deluxe - Улучшенная версия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Основные стили остаются без изменений */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: background 0.5s ease;
+        }
+        
+        body.forest-theme {
+            background: linear-gradient(135deg, #2c7744, #5a9367, #88bb92);
+        }
+        
+        body.candy-theme {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+        }
+        
+        body.space-theme {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #e67e22, #d35400, #c0392b);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #e67e22;
+            padding: 15px;
+            border-radius: 0 0 15px 15px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            min-width: 180px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 5px;
+        }
+        
+        .stat-box h3 {
+            color: #e67e22;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box p {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .main-content {
+            display: flex;
+            padding: 20px;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cookie-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .cookie-container {
+            position: relative;
+            margin: 20px 0;
+        }
+        
+        .cookie {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #e67e22);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transition: transform 0.1s ease;
+            border: 12px solid #d35400;
+            animation: pulse 2s infinite;
+        }
+        
+        .cookie.chocolate {
+            background: radial-gradient(circle at 30% 30%, #8B4513, #5D4037);
+            border: 12px solid #4E342E;
+        }
+        
+        .cookie.ice {
+            background: radial-gradient(circle at 30% 30%, #ADD8E6, #87CEEB);
+            border: 12px solid #4682B4;
+        }
+        
+        .cookie.rainbow {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #d4fc79);
+            border: 12px solid #8e44ad;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        .cookie:hover {
+            transform: scale(1.08);
+        }
+        
+        .cookie:active {
+            transform: scale(0.95);
+        }
+        
+        .cookie-chips {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .chip {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #5d4037;
+            border-radius: 50%;
+        }
+        
+        .chip:nth-child(1) { top: 30%; left: 40%; }
+        .chip:nth-child(2) { top: 50%; left: 25%; }
+        .chip:nth-child(3) { top: 60%; left: 65%; }
+        .chip:nth-child(4) { top: 25%; left: 70%; }
+        .chip:nth-child(5) { top: 45%; left: 50%; }
+        .chip:nth-child(6) { top: 70%; left: 45%; }
+        .chip:nth-child(7) { top: 35%; left: 20%; }
+        
+        .click-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d35400;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .cookies-per-second {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .combo-display {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        /* Магазин в правом верхнем углу */
+        .shop-corner {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 350px;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        
+        .shop-corner.minimized {
+            transform: translateY(-90%);
+        }
+        
+        .shop-corner.minimized .shop-header {
+            border-radius: 10px;
+        }
+        
+        .shop-corner.minimized .shop {
+            display: none;
+        }
+        
+        .shop-container {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fffaf0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, #f39c12, #e67e22);
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+        }
+        
+        .shop-header h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .toggle-button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .shop {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .upgrade {
+            display: flex;
+            align-items: center;
+            background: #fef9e7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            border: 1px solid #fad7a0;
+            position: relative;
+        }
+        
+        .upgrade:hover {
+            transform: translateY(-3px);
+            background: #fdebd0;
+        }
+        
+        .upgrade-icon {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            background: #f39c12;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+        }
+        
+        .upgrade-info {
+            flex: 1;
+        }
+        
+        .upgrade-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #d35400;
+        }
+        
+        .upgrade-description {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin: 5px 0;
+        }
+        
+        .upgrade-cost {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1rem;
+        }
+        
+        .upgrade-owned {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .upgrade-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            min-width: 100px;
+            font-size: 0.9rem;
+        }
+        
+        .upgrade-button:hover {
+            background: #219653;
+        }
+        
+        .upgrade-button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .cookie-particles {
+            position: absolute;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #e67e22;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleAnimation 1s ease-out;
+        }
+        
+        @keyframes particleAnimation {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(0.2);
+            }
+        }
+        
+        .achievement {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ecc71;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .achievement.show {
+            transform: translateX(0);
+        }
+        
+        .achievement i {
+            font-size: 1.8rem;
+        }
+        
+        .floating-text {
+            position: absolute;
+            color: #d35400;
+            font-weight: bold;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatUp 1s ease-out;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px white;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(0, -50px);
+            }
+        }
+        
+        .premium-upgrade .upgrade-icon {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        }
+        
+        .magic-upgrade .upgrade-icon {
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+        }
+        
+        .upgrade-bonus {
+            font-size: 0.85rem;
+            color: #e74c3c;
+            margin-top: 3px;
+            font-weight: bold;
+        }
+        
+        .empty-shop-message {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        /* Промокоды */
+        .promo-corner {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 350px;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+        
+        .promo-corner.minimized {
+            transform: translateY(-90%);
+        }
+        
+        .promo-corner.minimized .promo-header {
+            border-radius: 10px;
+        }
+        
+        .promo-corner.minimized .promo-content {
+            display: none;
+        }
+        
+        .promo-container {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fffaf0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .promo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+        }
+        
+        .promo-header h2 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .promo-toggle-button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .promo-content {
+            flex: 1;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+        
+        .promo-input-container {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .promo-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 1rem;
+        }
+        
+        .promo-submit {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .promo-submit:hover {
+            background: #219653;
+        }
+        
+        .promo-list {
+            margin-top: 15px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .promo-item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .promo-code {
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .promo-reward {
+            font-size: 0.9rem;
+            color: #27ae60;
+        }
+        
+        .promo-used {
+            color: #95a5a6;
+            font-style: italic;
+        }
+        
+        .message {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .message.show {
+            transform: translateX(0);
+        }
+        
+        .message.success {
+            background: #2ecc71;
+        }
+        
+        .message i {
+            font-size: 1.8rem;
+        }
+        
+        /* Мультипликаторы за комбо */
+        .combo-container {
+            position: absolute;
+            top: 120px;
+            left: 20px;
+            background: rgba(52, 152, 219, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        /* Мини-игра */
+        .minigame-container {
+            position: absolute;
+            top: 160px;
+            left: 20px;
+            background: rgba(155, 89, 182, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .minigame-container:hover {
+            transform: scale(1.05);
+            background: rgba(142, 68, 173, 0.9);
+        }
+        
+        /* Косметика */
+        .cosmetics-container {
+            position: absolute;
+            top: 200px;
+            left: 20px;
+            background: rgba(241, 196, 15, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cosmetics-container:hover {
+            transform: scale(1.05);
+            background: rgba(243, 156, 18, 0.9);
+        }
+        
+        .cosmetics-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .cosmetics-panel h2 {
+            color: #e67e22;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .cosmetic-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .cosmetic-item:hover {
+            background: #f9f9f9;
+            transform: translateY(-3px);
+        }
+        
+        .cosmetic-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 15px;
+        }
+        
+        .cosmetic-info {
+            flex: 1;
+        }
+        
+        .cosmetic-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .cosmetic-cost {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .cosmetic-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .cosmetic-button:hover {
+            background: #2980b9;
+        }
+        
+        .close-panel {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        /* Навыки */
+        .skills-container {
+            position: absolute;
+            top: 240px;
+            left: 20px;
+            background: rgba(46, 204, 113, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .skills-container:hover {
+            transform: scale(1.05);
+            background: rgba(39, 174, 96, 0.9);
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .skill-name {
+            font-weight: bold;
+        }
+        
+        .skill-level {
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .skill-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Оффлайн доход */
+        .offline-container {
+            position: absolute;
+            top: 280px;
+            left: 20px;
+            background: rgba(149, 165, 166, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        /* Фоновое затемнение */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1500;
+            display: none;
+        }
+        
+        .minigame-area {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 70vh;
+            background: white;
+            border-radius: 15px;
+            z-index: 2000;
+            display: none;
+            overflow: hidden;
+        }
+        
+        .minigame-cookie {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #e67e22);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 4px solid #d35400;
+        }
+        
+        .minigame-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background: #e67e22;
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .minigame-timer {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .minigame-score {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .shop-corner, .promo-corner {
+                position: relative;
+                top: 0;
+                right: 0;
+                left: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .game-stats {
+                flex-wrap: wrap;
+            }
+            
+            .stat-box {
+                min-width: 140px;
+                margin: 5px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .combo-container, .minigame-container, 
+            .cosmetics-container, .skills-container, 
+            .offline-container {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 10px auto;
+                width: 90%;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-box {
+                min-width: 120px;
+                padding: 8px 12px;
+            }
+            
+            .stat-box p {
+                font-size: 1.5rem;
+            }
+            
+            .shop-header h2, .promo-header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .cookie {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        /* Добавленные стили для косметических улучшений */
+        
+        /* Анимированный фон с падающими печеньками */
+        .falling-cookies {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .falling-cookie {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #e67e22);
+            border-radius: 50%;
+            opacity: 0.3;
+            border: 3px solid #d35400;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        /* Новые скины печеньки */
+        .cookie.golden {
+            background: radial-gradient(circle at 30% 30%, #FFD700, #DAA520);
+            border: 12px solid #B8860B;
+        }
+        
+        .cookie.sprinkles {
+            background: radial-gradient(circle at 30% 30%, #f1c27d, #e67e22);
+            border: 12px solid #d35400;
+        }
+        
+        .cookie.sprinkles .chip {
+            background: #FF69B4;
+        }
+        
+        .cookie.sprinkles .chip:nth-child(2n) {
+            background: #00BFFF;
+        }
+        
+        .cookie.sprinkles .chip:nth-child(3n) {
+            background: #32CD32;
+        }
+        
+        .cookie.double-chocolate {
+            background: radial-gradient(circle at 30% 30%, #5D4037, #3E2723);
+            border: 12px solid #2E1E18;
+        }
+        
+        .cookie.double-chocolate .chip {
+            background: #1B0000;
+            width: 35px;
+            height: 35px;
+        }
+        
+        /* Новые темы */
+        body.halloween-theme {
+            background: linear-gradient(135deg, #1a1a1a, #2d1b00, #4b0082);
+        }
+        
+        body.halloween-theme .cookie {
+            background: radial-gradient(circle at 30% 30%, #d2691e, #8b4513);
+            border: 12px solid #5d2906;
+        }
+        
+        body.halloween-theme .chip {
+            background: #ff8c00;
+        }
+        
+        body.winter-theme {
+            background: linear-gradient(135deg, #0c2e44, #1a5276, #2c3e50);
+        }
+        
+        body.winter-theme .cookie {
+            background: radial-gradient(circle at 30% 30%, #f5f5f5, #dcdcdc);
+            border: 12px solid #a9a9a9;
+        }
+        
+        body.winter-theme .chip {
+            background: #87ceeb;
+        }
+        
+        /* Эффекты для улучшений */
+        .upgrade.highlight {
+            animation: highlightUpgrade 0.8s ease;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.7);
+        }
+        
+        @keyframes highlightUpgrade {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Специальные эффекты для критических ударов */
+        .critical-strike {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: criticalPulse 0.5s ease-out;
+            opacity: 0;
+        }
+        
+        @keyframes criticalPulse {
+            0% {
+                opacity: 0.7;
+                transform: scale(0.1);
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                opacity: 0.4;
+                box-shadow: 0 0 0 20px rgba(231, 76, 60, 0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+        }
+        
+        /* Эффект для комбо */
+        .combo-glow {
+            animation: comboGlow 0.5s infinite alternate;
+        }
+        
+        @keyframes comboGlow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #ff4d4d, 0 0 15px #ff4d4d; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #ff4d4d, 0 0 30px #ff4d4d; }
+        }
+        
+        /* Анимация кнопок */
+        .minigame-container, .cosmetics-container, 
+        .skills-container, .promo-header, .shop-header {
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .minigame-container:hover, .cosmetics-container:hover, 
+        .skills-container:hover, .promo-header:hover, .shop-header:hover {
+            transform: scale(1.03);
+            background: rgba(0,0,0,0.1);
+        }
+        
+        /* Эффект для печеньки при наведении */
+        .cookie:hover {
+            animation: cookieHover 0.5s infinite alternate;
+        }
+        
+        @keyframes cookieHover {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.08); }
+        }
+        
+        /* Эффект пульсации для кнопок, которые можно купить */
+        .upgrade-button:not(:disabled) {
+            animation: pulseButton 2s infinite;
+        }
+        
+        @keyframes pulseButton {
+            0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(39, 174, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+        }
+        
+        /* Стили для новых элементов косметики */
+        .cosmetic-item.unlocked {
+            border-left: 5px solid #27ae60;
+        }
+        
+        .cosmetic-item.selected {
+            background: #fdebd0;
+            border: 2px solid #e67e22;
+        }
+        
+        /* Анимация для уведомлений */
+        @keyframes floatIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .achievement.show, .message.show {
+            animation: floatIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cookie-bite"></i> Ultra Cookie Clicker</h1>
+            <p>Кликайте на печеньку, чтобы зарабатывать очки и покупайте улучшения!</p>
+        </header>
+        
+        <div class="game-stats">
+            <div class="stat-box">
+                <h3>Печенек</h3>
+                <p id="cookies">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Печенек/сек</h3>
+                <p id="cps">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Всего кликов</h3>
+                <p id="total-clicks">0</p>
+            </div>
+            <div class="stat-box">
+                <h3>Множитель</h3>
+                <p id="multiplier">1x</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Комбо-мультипликатор -->
+            <div class="combo-container">
+                <i class="fas fa-bolt"></i> Комбо: <span id="combo-count">1</span>x
+            </div>
+            
+            <!-- Кнопка миниигры -->
+            <div class="minigame-container" id="minigame-btn">
+                <i class="fas fa-gamepad"></i> Миниигра: Печеньковый дождь
+            </div>
+            
+            <!-- Кнопка косметики -->
+            <div class="cosmetics-container" id="cosmetics-btn">
+                <i class="fas fa-paint-brush"></i> Магазин косметики
+            </div>
+            
+            <!-- Кнопка навыков -->
+            <div class="skills-container" id="skills-btn">
+                <i class="fas fa-trophy"></i> Прокачка навыков
+            </div>
+            
+            <!-- Оффлайн доход -->
+            <div class="offline-container">
+                <i class="fas fa-coins"></i> Оффлайн доход: <span id="offline-income">0</span> печенек
+            </div>
+            
+            <!-- Промокоды в левом верхнем углу -->
+            <div class="promo-corner">
+                <div class="promo-container">
+                    <div class="promo-header" onclick="togglePromo()">
+                        <h2><i class="fas fa-tag"></i> Промокоды</h2>
+                        <button class="promo-toggle-button">
+                            <i class="fas fa-chevron-up" id="promo-toggle-icon"></i>
+                        </button>
+                    </div>
+                    <div class="promo-content">
+                        <div class="promo-input-container">
+                            <input type="text" class="promo-input" id="promo-input" placeholder="Введите промокод">
+                            <button class="promo-submit" onclick="applyPromoCode()">Применить</button>
+                        </div>
+                        <div class="promo-list" id="promo-list">
+                            <!-- Список промокодов будет здесь -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Магазин в правом верхнем углу -->
+            <div class="shop-corner">
+                <div class="shop-container">
+                    <div class="shop-header" onclick="toggleShop()">
+                        <h2><i class="fas fa-shopping-cart"></i> Магазин Улучшений</h2>
+                        <button class="toggle-button">
+                            <i class="fas fa-chevron-up" id="shop-toggle-icon"></i>
+                        </button>
+                    </div>
+                    <div class="shop">
+                        <div id="upgrades-container">
+                            <!-- Улучшения будут добавлены здесь -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cookie-section">
+                <div class="cookie-container">
+                    <div class="combo-display" id="combo-display">x1</div>
+                    <div class="cookie" id="cookie">
+                        <div class="cookie-chips">
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                            <div class="chip"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="click-text">
+                    Кликайте на печеньку!<br>
+                    <span class="cookies-per-second" id="cps-display">+0 печенек/сек</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="achievement" id="achievement">
+        <i class="fas fa-trophy"></i>
+        <div>
+            <div>Достижение!</div>
+            <div id="achievement-text">Первое печенье!</div>
+        </div>
+    </div>
+    
+    <div class="message" id="message">
+        <i class="fas fa-exclamation-circle"></i>
+        <div id="message-text">Сообщение</div>
+    </div>
+    
+    <!-- Добавляем падающие печеньки на фон -->
+    <div class="falling-cookies" id="falling-cookies"></div>
+    
+    <!-- Панель косметики -->
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="cosmetics-panel" id="cosmetics-panel">
+        <button class="close-panel" onclick="closeCosmetics()">&times;</button>
+        <h2><i class="fas fa-paint-brush"></i> Магазин косметики</h2>
+        <div id="cosmetics-container"></div>
+    </div>
+    
+    <!-- Панель навыков -->
+    <div class="cosmetics-panel" id="skills-panel">
+        <button class="close-panel" onclick="closeSkills()">&times;</button>
+        <h2><i class="fas fa-trophy"></i> Прокачка навыков</h2>
+        
+        <div class="skill-item">
+            <div>
+                <div class="skill-name">Сила клика</div>
+                <div>Увеличивает количество печенек за клик</div>
+            </div>
+            <div class="skill-level">Уровень: <span id="click-power-level">1</span></div>
+            <button class="skill-button" onclick="upgradeSkill('clickPower')">Улучшить (100)</button>
+        </div>
+        
+        <div class="skill-item">
+            <div>
+                <div class="skill-name">Скорость автокликера</div>
+                <div>Уменьшает интервал между автокликами</div>
+            </div>
+            <div class="skill-level">Уровень: <span id="auto-clicker-level">1</span></div>
+            <button class="skill-button" onclick="upgradeSkill('autoClicker')">Улучшить (200)</button>
+        </div>
+        
+        <div class="skill-item">
+            <div>
+                <div class="skill-name">Длительность бонусов</div>
+                <div>Увеличивает время действия временных бонусов</div>
+            </div>
+            <div class="skill-level">Уровень: <span id="bonus-duration-level">1</span></div>
+            <button class="skill-button" onclick="upgradeSkill('bonusDuration')">Улучшить (300)</button>
+        </div>
+        
+        <div class="skill-item">
+            <div>
+                <div class="skill-name">Эффективность улучшений</div>
+                <div>Увеличивает бонус от покупок в магазине</div>
+            </div>
+            <div class="skill-level">Уровень: <span id="upgrade-efficiency-level">1</span></div>
+            <button class="skill-button" onclick="upgradeSkill('upgradeEfficiency')">Улучшить (500)</button>
+        </div>
+    </div>
+    
+    <!-- Мини-игра -->
+    <div class="minigame-area" id="minigame-area">
+        <div class="minigame-header">
+            <div>Осталось времени: <span id="minigame-timer">30</span> сек</div>
+            <div>Очков: <span id="minigame-score">0</span></div>
+        </div>
+    </div>
+    
+    <script>
+        // Состояние игры с 15 улучшениями
+        const gameState = {
+            cookies: 0,
+            totalClicks: 0,
+            cookiesPerSecond: 0,
+            multiplier: 1,
+            clickBonus: 0,
+            combo: 1,
+            lastClickTime: 0,
+            comboTimeout: null,
+            upgrades: [
+                // Основные улучшения
+                {
+                    id: 1,
+                    name: "Бабушка",
+                    description: "Печёт печенье за вас",
+                    icon: "fas fa-user",
+                    baseCost: 15,
+                    cost: 15,
+                    cookiesPerSecond: 0.5,
+                    owned: 0,
+                    unlocked: true,
+                    category: 'basic'
+                },
+                {
+                    id: 2,
+                    name: "Ферма",
+                    description: "Выращивает пшеницу для печенья",
+                    icon: "fas fa-tractor",
+                    baseCost: 100,
+                    cost: 100,
+                    cookiesPerSecond: 4,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'basic'
+                },
+                {
+                    id: 3,
+                    name: "Фабрика",
+                    description: "Массовое производство печенья",
+                    icon: "fas fa-industry",
+                    baseCost: 500,
+                    cost: 500,
+                    cookiesPerSecond: 10,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'basic'
+                },
+                {
+                    id: 4,
+                    name: "Шахта",
+                    description: "Добывает сахар и шоколад",
+                    icon: "fas fa-mountain",
+                    baseCost: 2000,
+                    cost: 2000,
+                    cookiesPerSecond: 40,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'basic'
+                },
+                {
+                    id: 5,
+                    name: "Корабль",
+                    description: "Транспортирует печенье по миру",
+                    icon: "fas fa-ship",
+                    baseCost: 7000,
+                    cost: 7000,
+                    cookiesPerSecond: 100,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'basic'
+                },
+                
+                // Премиум улучшения
+                {
+                    id: 6,
+                    name: "Золотая печенька",
+                    description: "Увеличивает множитель",
+                    icon: "fas fa-crown",
+                    baseCost: 50000,
+                    cost: 50000,
+                    bonus: 0.1,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'premium',
+                    bonusType: 'multiplier'
+                },
+                {
+                    id: 7,
+                    name: "Печеньковый фонтан",
+                    description: "Бонус к печенькам за клик",
+                    icon: "fas fa-fountain",
+                    baseCost: 100000,
+                    cost: 100000,
+                    bonus: 2,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'premium',
+                    bonusType: 'clickBonus'
+                },
+                {
+                    id: 8,
+                    name: "Шоколадный водопад",
+                    description: "Увеличивает эффективность фабрик",
+                    icon: "fas fa-water",
+                    baseCost: 250000,
+                    cost: 250000,
+                    bonus: 1.5,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'premium',
+                    bonusType: 'buildingBoost'
+                },
+                {
+                    id: 9,
+                    name: "Печеньковый робот",
+                    description: "Автоматически кликает за вас",
+                    icon: "fas fa-robot",
+                    baseCost: 500000,
+                    cost: 500000,
+                    bonus: 1,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'premium',
+                    bonusType: 'autoClick'
+                },
+                {
+                    id: 10,
+                    name: "Сахарный завод",
+                    description: "Увеличивает доход от всех зданий",
+                    icon: "fas fa-industry",
+                    baseCost: 1000000,
+                    cost: 1000000,
+                    bonus: 1.2,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'premium',
+                    bonusType: 'globalBoost'
+                },
+                
+                // Магические улучшения
+                {
+                    id: 11,
+                    name: "Магическое заклинание",
+                    description: "Удваивает доход на 30 секунд",
+                    icon: "fas fa-hat-wizard",
+                    baseCost: 1000000,
+                    cost: 1000000,
+                    bonus: 2,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'magic',
+                    bonusType: 'temporaryBoost'
+                },
+                {
+                    id: 12,
+                    name: "Хрустальный шар",
+                    description: "Увеличивает шанс критического клика",
+                    icon: "fas fa-crystal-ball",
+                    baseCost: 2500000,
+                    cost: 2500000,
+                    bonus: 0.1,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'magic',
+                    bonusType: 'criticalChance'
+                },
+                {
+                    id: 13,
+                    name: "Магический посох",
+                    description: "Увеличивает силу критических кликов",
+                    icon: "fas fa-wand-magic",
+                    baseCost: 5000000,
+                    cost: 5000000,
+                    bonus: 3,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'magic',
+                    bonusType: 'criticalPower'
+                },
+                {
+                    id: 14,
+                    name: "Книга заклинаний",
+                    description: "Снижает стоимость всех улучшений",
+                    icon: "fas fa-book-spells",
+                    baseCost: 10000000,
+                    cost: 10000000,
+                    bonus: 0.9,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'magic',
+                    bonusType: 'costReduction'
+                },
+                {
+                    id: 15,
+                    name: "Эликсир скорости",
+                    description: "Увеличивает скорость автоматических кликов",
+                    icon: "fas fa-vial",
+                    baseCost: 20000000,
+                    cost: 20000000,
+                    bonus: 2,
+                    owned: 0,
+                    unlocked: false,
+                    category: 'magic',
+                    bonusType: 'autoClickSpeed'
+                }
+            ],
+            achievements: [
+                { id: 1, name: "Первое печенье!", description: "Соберите свое первое печенье", achieved: false, condition: (cookies) => cookies >= 1 },
+                { id: 2, name: "Печеньковый магнат", description: "Заработайте 100 печенек", achieved: false, condition: (cookies) => cookies >= 100 },
+                { id: 3, name: "Кликовый мастер", description: "Сделайте 50 кликов", achieved: false, condition: (_, clicks) => clicks >= 50 },
+                { id: 4, name: "Миллионер", description: "Заработайте 1,000,000 печенек", achieved: false, condition: (cookies) => cookies >= 1000000 },
+                { id: 5, name: "Индустриализация", description: "Купите 5 улучшений", achieved: false, condition: (_, __, upgrades) => upgrades.reduce((sum, u) => sum + u.owned, 0) >= 5 }
+            ],
+            promoCodes: [
+                { code: "WELCOME", reward: 100, description: "+100 печенек", used: false },
+                { code: "COOKIE", reward: 500, description: "+500 печенек", used: false },
+                { code: "DELUXE", reward: 1000, description: "+1000 печенек", used: false },
+                { code: "MULTIPLY", reward: 0.5, description: "+0.5 к множителю", used: false, bonusType: 'multiplier' },
+                { code: "CLICKER", reward: 5, description: "+5 печенек за клик", used: false, bonusType: 'clickBonus' },
+                // Секретный промокод HAKER
+                { 
+                    code: "HAKER", 
+                    reward: 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999, 
+                    description: "МАКСИМАЛЬНЫЙ БОНУС!", 
+                    used: false, 
+                    bonusType: 'cpsBonus',
+                    secret: true
+                }
+            ],
+            criticalChance: 0.05,
+            criticalPower: 2,
+            cookieSkin: 'classic',
+            theme: 'classic',
+            skills: {
+                clickPower: { level: 1, cost: 100 },
+                autoClicker: { level: 1, cost: 200 },
+                bonusDuration: { level: 1, cost: 300 },
+                upgradeEfficiency: { level: 1, cost: 500 }
+            },
+            autoClickerInterval: 1000,
+            lastSaveTime: Date.now(),
+            offlineIncome: 0,
+            cosmetics: [] // Инициализируем как пустой массив
+        };
+
+        // Элементы DOM
+        const cookieElement = document.getElementById('cookie');
+        const cookiesElement = document.getElementById('cookies');
+        const cpsElement = document.getElementById('cps');
+        const totalClicksElement = document.getElementById('total-clicks');
+        const cpsDisplayElement = document.getElementById('cps-display');
+        const multiplierElement = document.getElementById('multiplier');
+        const upgradesContainer = document.getElementById('upgrades-container');
+        const achievementElement = document.getElementById('achievement');
+        const achievementText = document.getElementById('achievement-text');
+        const shopToggleIcon = document.getElementById('shop-toggle-icon');
+        const shopCorner = document.querySelector('.shop-corner');
+        const promoInput = document.getElementById('promo-input');
+        const promoList = document.getElementById('promo-list');
+        const promoToggleIcon = document.getElementById('promo-toggle-icon');
+        const promoCorner = document.querySelector('.promo-corner');
+        const messageElement = document.getElementById('message');
+        const messageText = document.getElementById('message-text');
+        const comboDisplay = document.getElementById('combo-display');
+        const comboCount = document.getElementById('combo-count');
+        const minigameBtn = document.getElementById('minigame-btn');
+        const cosmeticsBtn = document.getElementById('cosmetics-btn');
+        const skillsBtn = document.getElementById('skills-btn');
+        const overlay = document.getElementById('overlay');
+        const cosmeticsPanel = document.getElementById('cosmetics-panel');
+        const skillsPanel = document.getElementById('skills-panel');
+        const offlineIncomeElement = document.getElementById('offline-income');
+        const minigameArea = document.getElementById('minigame-area');
+        const minigameTimer = document.getElementById('minigame-timer');
+        const minigameScore = document.getElementById('minigame-score');
+        const cosmeticsContainer = document.getElementById('cosmetics-container');
+
+        // Добавляем новые скины в массив косметики
+        function addNewCosmetics() {
+            // Новые скины для печеньки
+            const newCookieSkins = [
+                { 
+                    id: 'golden', 
+                    name: "Золотое печенье", 
+                    cost: 5000, 
+                    description: "Сияющее золотое печенье", 
+                    apply: function() {
+                        document.getElementById('cookie').className = 'cookie golden';
+                    }
+                },
+                { 
+                    id: 'sprinkles', 
+                    name: "Печенье с посыпкой", 
+                    cost: 3000, 
+                    description: "Яркое разноцветное печенье", 
+                    apply: function() {
+                        document.getElementById('cookie').className = 'cookie sprinkles';
+                    }
+                },
+                { 
+                    id: 'double-chocolate', 
+                    name: "Двойной шоколад", 
+                    cost: 4000, 
+                    description: "Для настоящих любителей шоколада", 
+                    apply: function() {
+                        document.getElementById('cookie').className = 'cookie double-chocolate';
+                    }
+                }
+            ];
+            
+            // Новые темы
+            const newThemes = [
+                { 
+                    id: 'halloween', 
+                    name: "Хэллоуин", 
+                    cost: 2500, 
+                    description: "Жуткая атмосфера Хэллоуина", 
+                    theme: true,
+                    apply: function() {
+                        document.body.className = 'halloween-theme';
+                    }
+                },
+                { 
+                    id: 'winter', 
+                    name: "Зимняя", 
+                    cost: 3000, 
+                    description: "Снежная зимняя атмосфера", 
+                    theme: true,
+                    apply: function() {
+                        document.body.className = 'winter-theme';
+                    }
+                }
+            ];
+            
+            // Добавляем новые элементы в состояние игры
+            gameState.cosmetics = [
+                ...newCookieSkins,
+                ...newThemes
+            ];
+            
+            // Помечаем классическую тему и скин как разблокированные
+            gameState.cosmetics.forEach(cosmetic => {
+                if (cosmetic.id === 'classic' || cosmetic.id === 'classic-theme') {
+                    cosmetic.unlocked = true;
+                }
+            });
+        }
+        
+        // Функция для создания падающих печенек
+        function createFallingCookies() {
+            const container = document.getElementById('falling-cookies');
+            const cookieCount = 15;
+            
+            for (let i = 0; i < cookieCount; i++) {
+                const cookie = document.createElement('div');
+                cookie.className = 'falling-cookie';
+                
+                // Случайные параметры
+                const size = 20 + Math.random() * 30;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 10 + Math.random() * 20;
+                
+                cookie.style.width = `${size}px`;
+                cookie.style.height = `${size}px`;
+                cookie.style.left = `${left}%`;
+                cookie.style.animationDuration = `${duration}s`;
+                cookie.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(cookie);
+            }
+        }
+        
+        // Улучшенный эффект для критического удара
+        function createCriticalEffect(x, y) {
+            const effect = document.createElement('div');
+            effect.className = 'critical-strike';
+            effect.style.left = `${x - 150}px`;
+            effect.style.top = `${y - 150}px`;
+            
+            document.body.appendChild(effect);
+            
+            setTimeout(() => {
+                effect.remove();
+            }, 500);
+        }
+        
+        // Обработчик клика по печеньке
+        function cookieClickHandler(e) {
+            const now = Date.now();
+            
+            // Проверка комбо
+            if (now - gameState.lastClickTime < 500) {
+                gameState.combo++;
+                if (gameState.combo > 10) gameState.combo = 10;
+                comboDisplay.textContent = `x${gameState.combo}`;
+                comboDisplay.style.display = 'block';
+                comboDisplay.style.animation = 'none';
+                void comboDisplay.offsetWidth;
+                comboDisplay.style.animation = 'pulse 0.5s';
+            } else {
+                gameState.combo = 1;
+                comboDisplay.style.display = 'none';
+            }
+            
+            gameState.lastClickTime = now;
+            
+            // Сброс комбо через 500 мс
+            if (gameState.comboTimeout) clearTimeout(gameState.comboTimeout);
+            gameState.comboTimeout = setTimeout(() => {
+                gameState.combo = 1;
+                comboDisplay.style.display = 'none';
+            }, 500);
+            
+            comboCount.textContent = gameState.combo;
+            
+            // Базовое количество печенек за клик
+            let cookiesPerClick = (1 + gameState.clickBonus) * gameState.combo;
+            
+            // Учет навыка "Сила клика"
+            cookiesPerClick *= gameState.skills.clickPower.level;
+            
+            // Критический удар
+            let isCritical = false;
+            if (Math.random() < gameState.criticalChance) {
+                cookiesPerClick *= gameState.criticalPower;
+                isCritical = true;
+                createCriticalEffect(e.clientX, e.clientY);
+            }
+            
+            // Добавляем печеньки с учетом множителя
+            gameState.cookies += cookiesPerClick * gameState.multiplier;
+            gameState.totalClicks += 1;
+            
+            // Создаем частицы
+            createParticles(e.clientX, e.clientY);
+            
+            // Создаем всплывающий текст
+            createFloatingText(e.clientX, e.clientY, `+${(cookiesPerClick * gameState.multiplier).toFixed(1)}${isCritical ? '!' : ''}`);
+            
+            // Обновляем интерфейс
+            updateUI();
+            
+            // Проверяем достижения
+            checkAchievements();
+        }
+        
+        // Создание анимации частиц
+        function createParticles(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Случайное направление и расстояние
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 100;
+                const particleX = Math.cos(angle) * distance;
+                const particleY = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--x', `${particleX}px`);
+                particle.style.setProperty('--y', `${particleY}px`);
+                
+                // Случайный размер и цвет
+                const size = 5 + Math.random() * 15;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                const hue = 20 + Math.random() * 20;
+                particle.style.background = `hsl(${hue}, 70%, 60%)`;
+                
+                document.body.appendChild(particle);
+                
+                // Удаляем после анимации
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+        }
+        
+        // Создание всплывающего текста
+        function createFloatingText(x, y, text) {
+            const floatingText = document.createElement('div');
+            floatingText.className = 'floating-text';
+            floatingText.textContent = text;
+            floatingText.style.left = `${x}px`;
+            floatingText.style.top = `${y}px`;
+            
+            // Критические удары
+            if (text.includes('!')) {
+                floatingText.style.fontSize = '2rem';
+                floatingText.style.color = '#e74c3c';
+                floatingText.style.textShadow = '0 0 5px rgba(231, 76, 60, 0.8)';
+            }
+            
+            document.body.appendChild(floatingText);
+            
+            // Удаляем после анимации
+            setTimeout(() => {
+                floatingText.remove();
+            }, 1000);
+        }
+        
+        // Покупка улучшения
+        function buyUpgrade(upgradeId) {
+            const upgrade = gameState.upgrades.find(u => u.id === upgradeId);
+            
+            if (gameState.cookies >= upgrade.cost) {
+                // Оплачиваем улучшение
+                gameState.cookies -= upgrade.cost;
+                
+                // Добавляем в владение
+                upgrade.owned += 1;
+                
+                // Применяем эффект улучшения
+                applyUpgradeEffect(upgrade);
+                
+                // Пересчитываем стоимость
+                upgrade.cost = Math.floor(upgrade.baseCost * Math.pow(1.15, upgrade.owned));
+                
+                // Обновляем интерфейс
+                updateUI();
+                renderUpgrades();
+            }
+        }
+        
+        // Применение эффектов улучшения
+        function applyUpgradeEffect(upgrade) {
+            // Учет навыка эффективности улучшений
+            const efficiency = 1 + (gameState.skills.upgradeEfficiency.level * 0.1);
+            
+            if (upgrade.cookiesPerSecond) {
+                gameState.cookiesPerSecond += upgrade.cookiesPerSecond * efficiency;
+            } else if (upgrade.bonusType) {
+                switch(upgrade.bonusType) {
+                    case 'multiplier':
+                        gameState.multiplier += upgrade.bonus * efficiency;
+                        break;
+                    case 'clickBonus':
+                        gameState.clickBonus += upgrade.bonus * efficiency;
+                        break;
+                    case 'cpsBonus':
+                        gameState.cookiesPerSecond += upgrade.bonus * efficiency;
+                        break;
+                    case 'criticalChance':
+                        gameState.criticalChance += upgrade.bonus * efficiency;
+                        break;
+                    case 'criticalPower':
+                        gameState.criticalPower += upgrade.bonus * efficiency;
+                        break;
+                }
+            }
+            
+            // Пересчитываем множитель
+            const totalUpgrades = gameState.upgrades.reduce((sum, u) => sum + u.owned, 0);
+            gameState.multiplier = 1 + Math.floor(totalUpgrades / 10) * 0.3;
+        }
+        
+        // Отрисовка улучшений
+        function renderUpgrades() {
+            upgradesContainer.innerHTML = '';
+            
+            const currentUpgrades = gameState.upgrades.filter(
+                upgrade => upgrade.unlocked
+            );
+            
+            if (currentUpgrades.length === 0) {
+                upgradesContainer.innerHTML = `
+                    <div class="empty-shop-message">
+                        <i class="fas fa-lock"></i>
+                        <p>Для разблокировки улучшений заработайте больше печенек!</p>
+                        <p>Сейчас у вас: ${formatNumber(gameState.cookies)} печенек</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            currentUpgrades.forEach(upgrade => {
+                const upgradeElement = document.createElement('div');
+                upgradeElement.className = `upgrade ${upgrade.category !== 'basic' ? upgrade.category + '-upgrade' : ''}`;
+                
+                let bonusText = '';
+                if (upgrade.bonusType) {
+                    bonusText = `<div class="upgrade-bonus">Бонус: ${getBonusDescription(upgrade)}</div>`;
+                }
+                
+                upgradeElement.innerHTML = `
+                    <div class="upgrade-icon">
+                        <i class="${upgrade.icon}"></i>
+                    </div>
+                    <div class="upgrade-info">
+                        <div class="upgrade-name">${upgrade.name}</div>
+                        <div class="upgrade-description">${upgrade.description}</div>
+                        ${bonusText}
+                        <div class="upgrade-cost">Цена: ${formatNumber(upgrade.cost)} печенек</div>
+                        <div>${upgrade.cookiesPerSecond ? `Доход: ${formatNumber(upgrade.cookiesPerSecond * gameState.multiplier)}/сек` : ''}</div>
+                    </div>
+                    <div class="upgrade-owned">${upgrade.owned}</div>
+                    <button class="upgrade-button" onclick="buyUpgrade(${upgrade.id})" 
+                        ${gameState.cookies < upgrade.cost ? 'disabled' : ''}>
+                        Купить
+                    </button>
+                `;
+                
+                upgradesContainer.appendChild(upgradeElement);
+            });
+        }
+        
+        // Получение описания бонуса
+        function getBonusDescription(upgrade) {
+            switch(upgrade.bonusType) {
+                case 'multiplier':
+                    return `+${upgrade.bonus} к множителю`;
+                case 'clickBonus':
+                    return `+${upgrade.bonus} печенек за клик`;
+                case 'buildingBoost':
+                    return `x${upgrade.bonus} к зданиям`;
+                case 'cpsBonus':
+                    return `+${formatNumber(upgrade.bonus)} печенек/сек`;
+                case 'criticalChance':
+                    return `+${Math.round(upgrade.bonus * 100)}% к шансу крита`;
+                case 'criticalPower':
+                    return `x${upgrade.bonus} к силе крита`;
+                case 'temporaryBoost':
+                    return `x${upgrade.bonus} к доходу на 30 сек`;
+                default:
+                    return "";
+            }
+        }
+        
+        // Обновление интерфейса
+        function updateUI() {
+            cookiesElement.textContent = formatNumber(gameState.cookies);
+            
+            // Применяем множитель к печенькам в секунду
+            const effectiveCPS = gameState.cookiesPerSecond * gameState.multiplier;
+            
+            cpsElement.textContent = formatNumber(effectiveCPS);
+            totalClicksElement.textContent = formatNumber(gameState.totalClicks);
+            multiplierElement.textContent = gameState.multiplier.toFixed(1) + 'x';
+            cpsDisplayElement.textContent = `+${formatNumber(effectiveCPS)} печенек/сек`;
+            
+            // Перерисовываем улучшения
+            renderUpgrades();
+            
+            // Применяем скин печеньки
+            applyCookieSkin();
+            
+            // Применяем тему
+            applyTheme();
+        }
+        
+        // Проверка достижений
+        function checkAchievements() {
+            gameState.achievements.forEach(achievement => {
+                if (!achievement.achieved && achievement.condition(gameState.cookies, gameState.totalClicks, gameState.upgrades)) {
+                    achievement.achieved = true;
+                    showAchievement(achievement.name);
+                    
+                    // Награда за достижение
+                    gameState.cookies += 100 * gameState.multiplier;
+                    gameState.multiplier += 0.1;
+                }
+            });
+        }
+        
+        // Показ уведомления о достижении
+        function showAchievement(name) {
+            achievementText.textContent = name;
+            achievementElement.classList.add('show');
+            
+            setTimeout(() => {
+                achievementElement.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Показ сообщения
+        function showMessage(text, isSuccess) {
+            messageText.textContent = text;
+            messageElement.className = isSuccess ? 'message success show' : 'message show';
+            messageElement.querySelector('i').className = isSuccess ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            
+            setTimeout(() => {
+                messageElement.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Форматирование больших чисел
+        function formatNumber(num) {
+            if (num >= 1e12) {
+                return (num / 1e12).toFixed(2) + 'T';
+            }
+            if (num >= 1e9) {
+                return (num / 1e9).toFixed(2) + 'B';
+            }
+            if (num >= 1e6) {
+                return (num / 1e6).toFixed(2) + 'M';
+            }
+            if (num >= 1e3) {
+                return (num / 1e3).toFixed(1) + 'K';
+            }
+            return Math.floor(num);
+        }
+        
+        // Переключение видимости магазина
+        function toggleShop() {
+            shopCorner.classList.toggle('minimized');
+            if (shopCorner.classList.contains('minimized')) {
+                shopToggleIcon.className = 'fas fa-chevron-down';
+            } else {
+                shopToggleIcon.className = 'fas fa-chevron-up';
+            }
+        }
+        
+        // Переключение видимости промокодов
+        function togglePromo() {
+            promoCorner.classList.toggle('minimized');
+            if (promoCorner.classList.contains('minimized')) {
+                promoToggleIcon.className = 'fas fa-chevron-down';
+            } else {
+                promoToggleIcon.className = 'fas fa-chevron-up';
+            }
+        }
+        
+        // Отрисовка списка промокодов
+        function renderPromoCodes() {
+            promoList.innerHTML = '';
+            
+            gameState.promoCodes.forEach(promo => {
+                // Не показываем секретные промокоды
+                if (promo.secret) return;
+                
+                const promoItem = document.createElement('div');
+                promoItem.className = 'promo-item';
+                
+                if (promo.used) {
+                    promoItem.innerHTML = `
+                        <span class="promo-code">${promo.code}</span>
+                        <span class="promo-used">Использован</span>
+                    `;
+                } else {
+                    promoItem.innerHTML = `
+                        <span class="promo-code">${promo.code}</span>
+                        <span class="promo-reward">${promo.description}</span>
+                    `;
+                }
+                
+                promoList.appendChild(promoItem);
+            });
+        }
+        
+        // Применение промокода
+        function applyPromoCode() {
+            const code = promoInput.value.trim().toUpperCase();
+            if (!code) return;
+            
+            const promo = gameState.promoCodes.find(p => p.code === code);
+            
+            if (!promo) {
+                showMessage("Промокод не найден", false);
+                return;
+            }
+            
+            if (promo.used) {
+                showMessage("Этот промокод уже использован", false);
+                return;
+            }
+            
+            // Применяем промокод
+            promo.used = true;
+            
+            if (promo.bonusType) {
+                // Применяем бонус
+                switch(promo.bonusType) {
+                    case 'multiplier':
+                        gameState.multiplier += promo.reward;
+                        break;
+                    case 'clickBonus':
+                        gameState.clickBonus += promo.reward;
+                        break;
+                    case 'cpsBonus':
+                        gameState.cookiesPerSecond += promo.reward;
+                        break;
+                }
+                showMessage(`Промокод применен: ${promo.description}`, true);
+            } else {
+                // Добавляем печеньки
+                gameState.cookies += promo.reward * gameState.multiplier;
+                showMessage(`Получено: ${formatNumber(promo.reward * gameState.multiplier)} печенек`, true);
+            }
+            
+            // Очищаем поле ввода
+            promoInput.value = '';
+            renderPromoCodes();
+            updateUI();
+        }
+        
+        // Открытие панели косметики
+        function openCosmetics() {
+            overlay.style.display = 'block';
+            cosmeticsPanel.style.display = 'block';
+            updateCosmeticsUI();
+        }
+        
+        // Закрытие панели косметики
+        function closeCosmetics() {
+            overlay.style.display = 'none';
+            cosmeticsPanel.style.display = 'none';
+        }
+        
+        // Выбор скина печеньки
+        function selectCookieSkin(skin) {
+            gameState.cookieSkin = skin;
+            applyCookieSkin();
+            showMessage(`Скин печеньки изменен!`, true);
+        }
+        
+        // Применение скина печеньки
+        function applyCookieSkin() {
+            cookieElement.className = 'cookie';
+            
+            switch(gameState.cookieSkin) {
+                case 'chocolate':
+                    cookieElement.classList.add('chocolate');
+                    break;
+                case 'ice':
+                    cookieElement.classList.add('ice');
+                    break;
+                case 'rainbow':
+                    cookieElement.classList.add('rainbow');
+                    break;
+                case 'golden':
+                    cookieElement.classList.add('golden');
+                    break;
+                case 'sprinkles':
+                    cookieElement.classList.add('sprinkles');
+                    break;
+                case 'double-chocolate':
+                    cookieElement.classList.add('double-chocolate');
+                    break;
+                default:
+                    // Классический скин
+            }
+        }
+        
+        // Выбор темы
+        function selectTheme(theme) {
+            gameState.theme = theme;
+            applyTheme();
+            showMessage(`Тема оформления изменена!`, true);
+        }
+        
+        // Применение темы
+        function applyTheme() {
+            document.body.className = '';
+            
+            switch(gameState.theme) {
+                case 'forest':
+                    document.body.classList.add('forest-theme');
+                    break;
+                case 'candy':
+                    document.body.classList.add('candy-theme');
+                    break;
+                case 'space':
+                    document.body.classList.add('space-theme');
+                    break;
+                case 'halloween':
+                    document.body.classList.add('halloween-theme');
+                    break;
+                case 'winter':
+                    document.body.classList.add('winter-theme');
+                    break;
+                default:
+                    // Классическая тема
+            }
+        }
+        
+        // Открытие панели навыков
+        function openSkills() {
+            overlay.style.display = 'block';
+            skillsPanel.style.display = 'block';
+            updateSkillsUI();
+        }
+        
+        // Закрытие панели навыков
+        function closeSkills() {
+            overlay.style.display = 'none';
+            skillsPanel.style.display = 'none';
+        }
+        
+        // Обновление UI навыков
+        function updateSkillsUI() {
+            document.getElementById('click-power-level').textContent = gameState.skills.clickPower.level;
+            document.getElementById('auto-clicker-level').textContent = gameState.skills.autoClicker.level;
+            document.getElementById('bonus-duration-level').textContent = gameState.skills.bonusDuration.level;
+            document.getElementById('upgrade-efficiency-level').textContent = gameState.skills.upgradeEfficiency.level;
+        }
+        
+        // Улучшение навыка
+        function upgradeSkill(skill) {
+            const skillData = gameState.skills[skill];
+            
+            if (gameState.cookies >= skillData.cost) {
+                gameState.cookies -= skillData.cost;
+                skillData.level++;
+                skillData.cost = Math.floor(skillData.cost * 1.5);
+                
+                // Обновляем интервал автокликера
+                if (skill === 'autoClicker') {
+                    gameState.autoClickerInterval = 1000 - (skillData.level * 50);
+                    if (gameState.autoClickerInterval < 100) gameState.autoClickerInterval = 100;
+                }
+                
+                updateSkillsUI();
+                updateUI();
+                showMessage(`Навык улучшен!`, true);
+            } else {
+                showMessage(`Недостаточно печенек! Нужно: ${skillData.cost}`, false);
+            }
+        }
+        
+        // Старт мини-игры
+        function startMinigame() {
+            overlay.style.display = 'block';
+            minigameArea.style.display = 'block';
+            
+            // Сброс параметров игры
+            minigameScore.textContent = '0';
+            minigameTimer.textContent = '30';
+            
+            // Очищаем игровое поле
+            minigameArea.querySelectorAll('.minigame-cookie').forEach(cookie => cookie.remove());
+            
+            // Запуск таймера
+            let timeLeft = 30;
+            const timer = setInterval(() => {
+                timeLeft--;
+                minigameTimer.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    endMinigame();
+                }
+            }, 1000);
+            
+            // Генерация печенек
+            const gameInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(gameInterval);
+                    return;
+                }
+                
+                const cookie = document.createElement('div');
+                cookie.className = 'minigame-cookie';
+                
+                // Случайная позиция
+                const x = Math.random() * (minigameArea.offsetWidth - 50);
+                const y = Math.random() * (minigameArea.offsetHeight - 50);
+                
+                cookie.style.left = `${x}px`;
+                cookie.style.top = `${y}px`;
+                
+                // Обработчик клика
+                cookie.addEventListener('click', () => {
+                    cookie.remove();
+                    const currentScore = parseInt(minigameScore.textContent);
+                    minigameScore.textContent = currentScore + 10;
+                    
+                    // Создаем частицы
+                    createParticles(
+                        minigameArea.offsetLeft + x + 25, 
+                        minigameArea.offsetTop + y + 25
+                    );
+                });
+                
+                minigameArea.appendChild(cookie);
+                
+                // Автоматическое удаление через 3 секунды
+                setTimeout(() => {
+                    if (cookie.parentNode) {
+                        cookie.remove();
+                    }
+                }, 3000);
+                
+            }, 500);
+            
+            // Сохраняем интервалы для очистки
+            minigameArea.timer = timer;
+            minigameArea.gameInterval = gameInterval;
+        }
+        
+        // Завершение мини-игры
+        function endMinigame() {
+            const score = parseInt(minigameScore.textContent);
+            gameState.cookies += score * gameState.multiplier;
+            
+            overlay.style.display = 'none';
+            minigameArea.style.display = 'none';
+            
+            showMessage(`Вы заработали ${score} очков в мини-игре! +${score} печенек`, true);
+            updateUI();
+        }
+        
+        // Сохранение игры
+        function saveGame() {
+            gameState.lastSaveTime = Date.now();
+            localStorage.setItem('cookieClickerSave', JSON.stringify(gameState));
+        }
+        
+        // Загрузка игры
+        function loadGame() {
+            const save = localStorage.getItem('cookieClickerSave');
+            if (save) {
+                const parsed = JSON.parse(save);
+                
+                // Восстанавливаем состояние игры
+                gameState.cookies = parsed.cookies || 0;
+                gameState.totalClicks = parsed.totalClicks || 0;
+                gameState.cookiesPerSecond = parsed.cookiesPerSecond || 0;
+                gameState.multiplier = parsed.multiplier || 1;
+                gameState.clickBonus = parsed.clickBonus || 0;
+                gameState.upgrades = parsed.upgrades || gameState.upgrades;
+                gameState.cookieSkin = parsed.cookieSkin || 'classic';
+                gameState.theme = parsed.theme || 'classic';
+                gameState.skills = parsed.skills || gameState.skills;
+                
+                // Расчет оффлайн-дохода
+                const lastPlayed = parsed.lastSaveTime || Date.now();
+                const timeDiff = Date.now() - lastPlayed;
+                const hours = timeDiff / (1000 * 60 * 60);
+                
+                if (hours > 0.1) { // Минимум 6 минут
+                    gameState.offlineIncome = Math.floor(gameState.cookiesPerSecond * hours * 3600 * 0.5);
+                    gameState.cookies += gameState.offlineIncome;
+                    offlineIncomeElement.textContent = formatNumber(gameState.offlineIncome);
+                }
+            }
+        }
+        
+        // Обновление UI косметики
+        function updateCosmeticsUI() {
+            if (!cosmeticsContainer) return;
+            
+            cosmeticsContainer.innerHTML = '';
+            
+            gameState.cosmetics.forEach(cosmetic => {
+                const item = document.createElement('div');
+                item.className = 'cosmetic-item';
+                if (cosmetic.unlocked) item.classList.add('unlocked');
+                if (cosmetic.id === gameState.cookieSkin || cosmetic.id === gameState.theme) {
+                    item.classList.add('selected');
+                }
+                
+                item.innerHTML = `
+                    <div class="cosmetic-info">
+                        <div class="cosmetic-name">${cosmetic.name}</div>
+                        <div class="cosmetic-description">${cosmetic.description}</div>
+                        <div class="cosmetic-cost">${cosmetic.unlocked ? 'Разблокировано' : `Цена: ${formatNumber(cosmetic.cost)} печенек`}</div>
+                    </div>
+                `;
+                
+                if (cosmetic.unlocked) {
+                    const selectBtn = document.createElement('button');
+                    selectBtn.className = 'cosmetic-button';
+                    selectBtn.textContent = cosmetic.id === gameState.cookieSkin || cosmetic.id === gameState.theme ? 'Выбрано' : 'Выбрать';
+                    selectBtn.onclick = () => {
+                        if (cosmetic.theme) {
+                            selectTheme(cosmetic.id);
+                        } else {
+                            selectCookieSkin(cosmetic.id);
+                        }
+                        updateCosmeticsUI();
+                    };
+                    item.appendChild(selectBtn);
+                } else {
+                    const buyBtn = document.createElement('button');
+                    buyBtn.className = 'cosmetic-button';
+                    buyBtn.textContent = `Купить (${formatNumber(cosmetic.cost)})`;
+                    buyBtn.onclick = () => {
+                        if (gameState.cookies >= cosmetic.cost) {
+                            gameState.cookies -= cosmetic.cost;
+                            cosmetic.unlocked = true;
+                            updateCosmeticsUI();
+                            updateUI();
+                            showMessage(`Куплена косметика: ${cosmetic.name}`, true);
+                        } else {
+                            showMessage('Недостаточно печенек!', false);
+                        }
+                    };
+                    item.appendChild(buyBtn);
+                }
+                
+                cosmeticsContainer.appendChild(item);
+            });
+        }
+        
+        // Инициализация игры
+        function initGame() {
+            loadGame();
+            addNewCosmetics();
+            createFallingCookies();
+            renderUpgrades();
+            renderPromoCodes();
+            updateUI();
+            setInterval(gameLoop, 1000);
+            
+            // Инициализация обработчиков событий
+            cookieElement.addEventListener('click', cookieClickHandler);
+            minigameBtn.addEventListener('click', startMinigame);
+            cosmeticsBtn.addEventListener('click', openCosmetics);
+            skillsBtn.addEventListener('click', openSkills);
+            
+            // Автокликер
+            setInterval(autoClick, gameState.autoClickerInterval);
+            
+            // Показать оффлайн доход
+            showMessage(`Пока вас не было, вы заработали: ${formatNumber(gameState.offlineIncome)} печенек!`, true);
+        }
+
+        // Автокликер
+        function autoClick() {
+            if (gameState.skills.autoClicker.level > 1) {
+                const clicks = Math.floor(gameState.skills.autoClicker.level / 2);
+                for (let i = 0; i < clicks; i++) {
+                    gameState.cookies += (1 + gameState.clickBonus) * gameState.multiplier;
+                    gameState.totalClicks++;
+                }
+                updateUI();
+            }
+        }
+
+        // Игровой цикл
+        function gameLoop() {
+            // Добавляем печеньки в секунду с учетом множителя
+            gameState.cookies += gameState.cookiesPerSecond * gameState.multiplier;
+            
+            // Обновляем интерфейс
+            updateUI();
+            
+            // Проверяем достижения
+            checkAchievements();
+            
+            // Разблокируем улучшения по мере прогресса игрока
+            unlockUpgrades();
+            
+            // Автосохранение каждые 30 секунд
+            if (Date.now() - gameState.lastSaveTime > 30000) {
+                saveGame();
+                gameState.lastSaveTime = Date.now();
+            }
+        }
+
+        // Разблокировка улучшений на основе количества печенек
+        function unlockUpgrades() {
+            gameState.upgrades.forEach(upgrade => {
+                if (!upgrade.unlocked && gameState.cookies >= upgrade.baseCost / 2) {
+                    upgrade.unlocked = true;
+                    renderUpgrades();
+                }
+            });
+        }
+        
+        // Инициализация игры при загрузке страницы
+        window.onload = initGame;
+        window.buyUpgrade = buyUpgrade;
+        window.toggleShop = toggleShop;
+        window.togglePromo = togglePromo;
+        window.applyPromoCode = applyPromoCode;
+        window.selectCookieSkin = selectCookieSkin;
+        window.selectTheme = selectTheme;
+        window.upgradeSkill = upgradeSkill;
+        window.closeCosmetics = closeCosmetics;
+        window.closeSkills = closeSkills;
+        
+        // Автосохранение при закрытии страницы
+        window.addEventListener('beforeunload', saveGame);
+    </script>
+</body>
+</html>
